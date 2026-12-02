@@ -16,6 +16,8 @@ It runs each available package manager independently, so one service failure doe
 
 When run in an interactive terminal, it shows clean colour-coded sections, completed/skipped/failed status marks, and a compact summary. Its log files remain plain text.
 
+If a shell reports that it blocks sudo (`NoNewPrivs=1`), open a terminal directly from your desktop app launcher and run `updateall` there. A new shell started from the restricted terminal inherits the same restriction.
+
 Python packages managed by Ubuntu are skipped because Ubuntu protects them from global pip upgrades. Update those through APT or the virtual environment for the project that owns them.
 
 ## Options

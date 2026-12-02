@@ -238,16 +238,25 @@ banner
 section 'System updates'
 
 administrator=0
+administrator_hint=''
 printf '\n%s▶%s Administrator access\n' "$style_blue" "$style_reset"
 write_log '[Administrator access]'
-if has sudo && sudo -v; then
+if [[ -r /proc/$$/status ]] &&
+    awk '$1 == "NoNewPrivs:" && $2 == 1 { found = 1 } END { exit !found }' "/proc/$$/status"; then
+    administrator_hint='This shell blocks sudo (NoNewPrivs=1). Open a terminal from your desktop app launcher and rerun updateall there.'
+elif has sudo && sudo -v; then
     administrator=1
     printf '%s✓%s Administrator access\n' "$style_green" "$style_reset"
     write_log 'OK'
-else
+fi
+
+if (( ! administrator )); then
     failures=$((failures + 1))
     printf '%s✗%s Administrator access unavailable%s\n' "$style_red" "$style_reset" "$style_reset"
-    note 'APT, Snap, system Flatpak, and firmware updates were skipped.'
+    if [[ -n $administrator_hint ]]; then
+        note "$administrator_hint"
+    fi
+    note 'Updates that require administrator access will be skipped.'
 fi
 
 if (( administrator )); then
