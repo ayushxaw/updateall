@@ -16,7 +16,7 @@ It runs each available package manager independently, so one service failure doe
 
 When run in an interactive terminal, it shows clean colour-coded sections, completed/skipped/failed status marks, and a compact summary. Its log files remain plain text.
 
-If a shell reports that it blocks sudo (`NoNewPrivs=1`), open a terminal directly from your desktop app launcher and run `updateall` there. A new shell started from the restricted terminal inherits the same restriction.
+If a shell reports that it blocks sudo (`NoNewPrivs=1`), start a fresh terminal app from your desktop and run `updateall` there. The launcher or terminal shortcut can reuse an existing restricted instance, so close all its windows first. On GNOME with Ptyxis, you can keep your current windows open by using Alt+F2 and running `ptyxis --standalone`.
 
 Python packages managed by Ubuntu are skipped because Ubuntu protects them from global pip upgrades. Update those through APT or the virtual environment for the project that owns them.
 

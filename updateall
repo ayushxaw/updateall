@@ -243,7 +243,7 @@ printf '\n%s▶%s Administrator access\n' "$style_blue" "$style_reset"
 write_log '[Administrator access]'
 if [[ -r /proc/$$/status ]] &&
     awk '$1 == "NoNewPrivs:" && $2 == 1 { found = 1 } END { exit !found }' "/proc/$$/status"; then
-    administrator_hint='This shell blocks sudo (NoNewPrivs=1). Open a terminal from your desktop app launcher and rerun updateall there.'
+    administrator_hint='This shell blocks sudo (NoNewPrivs=1). Start a fresh terminal app from your desktop. If the launcher reuses a restricted instance, close all its windows first.'
 elif has sudo && sudo -v; then
     administrator=1
     printf '%s✓%s Administrator access\n' "$style_green" "$style_reset"
